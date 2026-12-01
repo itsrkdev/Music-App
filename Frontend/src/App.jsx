@@ -511,6 +511,7 @@ function App() {
                 value={currentTime}
                 onChange={handleSeek}
                 className="seekbar-input"
+                style={{ background: `linear-gradient(to right, #1DB954 0%, #1DB954 ${duration > 0 ? (currentTime / duration) * 100 : 0}%, rgba(255,255,255,0.2) ${duration > 0 ? (currentTime / duration) * 100 : 0}%, rgba(255,255,255,0.2) 100%)` }}
               />
               <span>{formatTime(duration)}</span>
             </div>
@@ -545,6 +546,7 @@ function App() {
               value={volume}
               onChange={handleVolumeChange}
               className="volume-input"
+              style={{ background: `linear-gradient(to right, #1DB954 0%, #1DB954 ${volume * 100}%, rgba(255,255,255,0.2) ${volume * 100}%, rgba(255,255,255,0.2) 100%)` }}
             />
           </div>
 
@@ -605,6 +607,7 @@ function App() {
                 value={currentTime}
                 onChange={handleSeek}
                 className="fullscreen-seekbar"
+                style={{ background: `linear-gradient(to right, #1DB954 0%, #1DB954 ${duration > 0 ? (currentTime / duration) * 100 : 0}%, rgba(255,255,255,0.2) ${duration > 0 ? (currentTime / duration) * 100 : 0}%, rgba(255,255,255,0.2) 100%)` }}
               />
               <div className="fullscreen-time">
                 <span>{formatTime(currentTime)}</span>
@@ -637,7 +640,7 @@ function App() {
                 step="0.01"
                 value={volume}
                 onChange={handleVolumeChange}
-                style={{ width: '100%', accentColor: '#1db954', cursor: 'pointer' }}
+                style={{ width: '100%', cursor: 'pointer', background: `linear-gradient(to right, #1DB954 0%, #1DB954 ${volume * 100}%, rgba(255,255,255,0.2) ${volume * 100}%, rgba(255,255,255,0.2) 100%)` }}
               />
             </div>
           </div>
