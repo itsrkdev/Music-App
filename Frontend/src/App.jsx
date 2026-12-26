@@ -6,6 +6,97 @@ import {
 } from 'lucide-react';
 import './App.css';
 
+const [isInsta, setIsInsta] = useState(false);
+  const [isAndroid, setIsAndroid] = useState(false);
+
+  useEffect(() => {
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+    // Check if opened inside Instagram in-app browser
+    if (ua.indexOf('Instagram') > -1) {
+      setIsInsta(true);
+      if (/android/i.test(ua)) {
+        setIsAndroid(true);
+      }
+    }
+  }, []);
+
+  if (!isInsta) return null;
+
+  // Android ke liye direct Chrome intent URL
+  const openInChrome = () => {
+    const currentUrl = window.location.href.replace(/^https?:\/\//, '');
+    window.location.href = `intent://${currentUrl}#Intent;scheme=https;package=com.android.chrome;end`;
+  };
+
+  return (
+    <div style={styles.overlay}>
+      <div style={styles.modal}>
+        <h3>🎧 Better Audio Experience</h3>
+        <p>
+          Instagram browser blocks background music & YouTube streaming.
+        </p>
+
+        {isAndroid ? (
+          <button onClick={openInChrome} style={styles.button}>
+            Open in Chrome 🚀
+          </button>
+        ) : (
+          <p style={styles.steps}>
+            Tap the <b>•••</b> (top right) and select <b>"Open in Browser"</b> to play songs smoothly.
+          </p>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const styles = {
+  overlay: {
+    position: 'fixed',
+    top: 0, left: 0, right: 0, bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.85)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 9999,
+    padding: '20px',
+  },
+  modal: {
+    backgroundColor: '#18181b',
+    color: '#fff',
+    padding: '24px',
+    borderRadius: '16px',
+    maxWidth: '340px',
+    textAlign: 'center',
+    boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
+  },
+  button: {
+    marginTop: '15px',
+    padding: '12px 20px',
+    backgroundColor: '#22c55e',
+    color: '#000',
+    fontWeight: 'bold',
+    border: 'none',
+    borderRadius: '8px',
+    cursor: 'pointer',
+    fontSize: '16px',
+  },
+  steps: {
+    marginTop: '12px',
+    fontSize: '14px',
+    color: '#a1a1aa',
+  }
+};
+
+
+
+
+
+
+
+
+
+
 const API = (import.meta.env.VITE_API_URL || 'https://music-app-mxgg.onrender.com').replace(/\/+$/, '');
 
 const PLACEHOLDER =
