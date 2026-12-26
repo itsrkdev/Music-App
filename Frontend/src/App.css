@@ -878,7 +878,7 @@ input[type='range']::-webkit-slider-thumb {
   font-weight: 700;
   font-size: 15px;
   border: none;
-  border-radius: 500px; /* Spotify pill shape */
+  border-radius: 500px;
   cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
