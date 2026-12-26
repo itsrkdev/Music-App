@@ -101,8 +101,7 @@ function App() {
   const clearLoadTimer = () => clearTimeout(loadTimerRef.current);
   let ytApiPromise = null;
   
-const InstaBrowserModal = () => {
-  const [isInsta, setIsInsta] = useState(false);
+    const [isInsta, setIsInsta] = useState(false);
   const [isAndroid, setIsAndroid] = useState(false);
 
   useEffect(() => {
@@ -115,36 +114,10 @@ const InstaBrowserModal = () => {
     }
   }, []);
 
-  if (!isInsta) return null;
-
   const openInChrome = () => {
     const currentUrl = window.location.href.replace(/^https?:\/\//, '');
     window.location.href = `intent://${currentUrl}#Intent;scheme=https;package=com.android.chrome;end`;
   };
-
-  return (
-    <div className="insta-modal-overlay">
-      <div className="insta-modal-card">
-        <div className="insta-modal-icon">🎧</div>
-        <h3 className="insta-modal-title">Open in Chrome to Listen</h3>
-        <p className="insta-modal-desc">
-          Instagram's browser blocks audio streaming. Switch to Chrome for smooth playback.
-        </p>
-
-        {isAndroid ? (
-          <button onClick={openInChrome} className="insta-chrome-btn">
-            Open in Chrome
-          </button>
-        ) : (
-          <p className="insta-ios-steps">
-            Tap <b>•••</b> at the top right and select <b>"Open in Browser"</b>
-          </p>
-        )}
-      </div>
-    </div>
-  );
-};
-
 
 
   // YouTube API loader without strict throwing timeout
@@ -445,6 +418,34 @@ const InstaBrowserModal = () => {
   const currentSong = currentSongIndex !== null ? songs[currentSongIndex] : null;
 
   return (
+
+   {/* Instagram Browser Popup */}
+      {isInsta && (
+        <div className="insta-modal-overlay">
+          <div className="insta-modal-card">
+            <div className="insta-modal-icon">🎧</div>
+            <h3 className="insta-modal-title">Open in Chrome to Listen</h3>
+            <p className="insta-modal-desc">
+              Instagram's browser blocks audio streaming. Switch to Chrome for smooth playback.
+            </p>
+
+            {isAndroid ? (
+              <button onClick={openInChrome} className="insta-chrome-btn">
+                Open in Chrome
+              </button>
+            ) : (
+              <p className="insta-ios-steps">
+                Tap <b>•••</b> at the top right and select <b>"Open in Browser"</b>
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+
+
+
+    
     <div className="app-container">
       <header className="app-header">
         <Music size={26} />
