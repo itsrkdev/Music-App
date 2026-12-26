@@ -101,13 +101,12 @@ function App() {
   const clearLoadTimer = () => clearTimeout(loadTimerRef.current);
   let ytApiPromise = null;
   
-
-const [isInsta, setIsInsta] = useState(false);
+const InstaBrowserModal = () => {
+  const [isInsta, setIsInsta] = useState(false);
   const [isAndroid, setIsAndroid] = useState(false);
 
   useEffect(() => {
     const ua = navigator.userAgent || navigator.vendor || window.opera;
-    // Check if opened inside Instagram in-app browser
     if (ua.indexOf('Instagram') > -1) {
       setIsInsta(true);
       if (/android/i.test(ua)) {
@@ -118,38 +117,33 @@ const [isInsta, setIsInsta] = useState(false);
 
   if (!isInsta) return null;
 
-  // Android ke liye direct Chrome intent URL
   const openInChrome = () => {
     const currentUrl = window.location.href.replace(/^https?:\/\//, '');
     window.location.href = `intent://${currentUrl}#Intent;scheme=https;package=com.android.chrome;end`;
   };
 
   return (
-    <div style={styles.overlay}>
-      <div style={styles.modal}>
-        <h3>🎧 Better Audio Experience</h3>
-        <p>
-          Instagram browser blocks background music & YouTube streaming.
+    <div className="insta-modal-overlay">
+      <div className="insta-modal-card">
+        <div className="insta-modal-icon">🎧</div>
+        <h3 className="insta-modal-title">Open in Chrome to Listen</h3>
+        <p className="insta-modal-desc">
+          Instagram's browser blocks audio streaming. Switch to Chrome for smooth playback.
         </p>
 
         {isAndroid ? (
-          <button onClick={openInChrome} style={styles.button}>
-            Open in Chrome 🚀
+          <button onClick={openInChrome} className="insta-chrome-btn">
+            Open in Chrome
           </button>
         ) : (
-          <p style={styles.steps}>
-            Tap the <b>•••</b> (top right) and select <b>"Open in Browser"</b> to play songs smoothly.
+          <p className="insta-ios-steps">
+            Tap <b>•••</b> at the top right and select <b>"Open in Browser"</b>
           </p>
         )}
       </div>
     </div>
   );
 };
-
-
-
-
-
 
 
 
