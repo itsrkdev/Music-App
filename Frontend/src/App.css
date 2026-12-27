@@ -80,8 +80,15 @@ body {
    STICKY TOP VIDEO PLAYER (AUDIO / VIDEO MODE)
    ========================================================================== */
 .inline-video-card {
-  display: none;
-  width: 100%;
+  /* YouTube API ko hidden state mein bhi real dimensions chahiye.
+     display:none use karne se player 270x153 default size par reh sakta hai. */
+  display: block;
+  position: absolute;
+  top: 0;
+  left: -10000px;
+  visibility: hidden;
+  pointer-events: none;
+  width: min(720px, calc(100vw - 28px));
   max-width: 720px;
   margin: 0 auto;
   background: var(--bg-card);
@@ -100,6 +107,9 @@ body {
   display: block;
   position: sticky;
   top: 0;
+  left: auto;
+  visibility: visible;
+  pointer-events: auto;
   z-index: 90; /* Header aur content ke upar rehne ke liye */
   width: 100%;
   max-width: 720px;
@@ -860,4 +870,18 @@ input[type='range']::-webkit-slider-thumb {
   max-width: none !important;
   max-height: none !important;
   border: 0 !important;
+}
+
+
+/* Keep hidden player at the exact mobile layout width before it is shown */
+@media (max-width: 600px) {
+  .inline-video-card {
+    width: calc(100vw - 28px);
+    max-width: calc(100vw - 28px);
+  }
+
+  .inline-video-card.visible {
+    width: 100%;
+    max-width: 100%;
+  }
 }
