@@ -398,6 +398,33 @@ function App() {
 
   const currentSong = currentSongIndex !== null ? songs[currentSongIndex] : null;
 
+  // Video card visible hone ke baad YouTube player ko actual responsive size dein.
+  useEffect(() => {
+    if (!showVideo || !currentSong) return;
+
+    const resizePlayer = () => {
+      const box = document.querySelector('.yt-video-box');
+      const player = playerRef.current;
+
+      if (!box || !player || typeof player.setSize !== 'function') return;
+
+      const width = box.getBoundingClientRect().width;
+      const height = box.getBoundingClientRect().height;
+
+      if (width > 0 && height > 0) {
+        player.setSize(Math.round(width), Math.round(height));
+      }
+    };
+
+    const timer = setTimeout(resizePlayer, 250);
+    window.addEventListener('resize', resizePlayer);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', resizePlayer);
+    };
+  }, [showVideo, currentSongIndex]);
+
   return (
 
     <div className="app-container">
