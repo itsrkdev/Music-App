@@ -405,23 +405,43 @@ function App() {
     const resizePlayer = () => {
       const box = document.querySelector('.yt-video-box');
       const player = playerRef.current;
+      if (!box) return;
 
-      if (!box || !player || typeof player.setSize !== 'function') return;
+      const width = Math.round(box.getBoundingClientRect().width);
+      const height = Math.round(width * 9 / 16);
+      if (width <= 0 || height <= 0) return;
 
-      const width = box.getBoundingClientRect().width;
-      const height = box.getBoundingClientRect().height;
+      // YouTube IFrame API kabhi-kabhi default 270x153 size rakh deta hai.
+      // Player API aur iframe dono ko visible box ke actual size par force karein.
+      if (player && typeof player.setSize === 'function') {
+        player.setSize(width, height);
+      }
 
-      if (width > 0 && height > 0) {
-        player.setSize(Math.round(width), Math.round(height));
+      const iframe = box.querySelector('iframe');
+      if (iframe) {
+        iframe.style.setProperty('width', `${width}px`, 'important');
+        iframe.style.setProperty('height', `${height}px`, 'important');
+        iframe.style.setProperty('max-width', '100%', 'important');
+        iframe.style.display = 'block';
       }
     };
 
-    const timer = setTimeout(resizePlayer, 250);
+    const box = document.querySelector('.yt-video-box');
+    const observer = box && 'ResizeObserver' in window
+      ? new ResizeObserver(resizePlayer)
+      : null;
+
+    if (observer && box) observer.observe(box);
+
+    const timer1 = setTimeout(resizePlayer, 300);
+    const timer2 = setTimeout(resizePlayer, 900);
     window.addEventListener('resize', resizePlayer);
 
     return () => {
-      clearTimeout(timer);
+      clearTimeout(timer1);
+      clearTimeout(timer2);
       window.removeEventListener('resize', resizePlayer);
+      observer?.disconnect();
     };
   }, [showVideo, currentSongIndex]);
 
