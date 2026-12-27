@@ -115,7 +115,8 @@ body {
 .yt-video-box {
   position: relative;
   width: 100%;
-  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+  aspect-ratio: 16 / 9;
+  height: auto;
   background: #000;
 }
 
@@ -147,17 +148,6 @@ body {
   font-size: 0.85rem;
   color: var(--text-sub);
   margin-top: 2px;
-}
-
-/* Hidden YouTube Player Wrapper when in Audio Mode */
-#yt-player:not(.visible #yt-player) {
-  position: fixed;
-  top: -9999px;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -822,8 +812,11 @@ input[type='range']::-webkit-slider-thumb {
     max-width: 45% !important; /* Title space balance karne ke liye */
   }
 }
+
+/* Responsive YouTube video sizing fix */
 @media (max-width: 600px) {
   .inline-video-card.visible {
+    display: block;
     width: 100%;
     max-width: 100%;
     margin: 0 auto 15px;
@@ -833,5 +826,12 @@ input[type='range']::-webkit-slider-thumb {
   .yt-video-box {
     width: 100%;
     aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .yt-video-box iframe,
+  .yt-video-box #yt-player {
+    width: 100% !important;
+    height: 100% !important;
   }
 }
