@@ -822,4 +822,16 @@ input[type='range']::-webkit-slider-thumb {
     max-width: 45% !important; /* Title space balance karne ke liye */
   }
 }
+@media (max-width: 600px) {
+  .inline-video-card.visible {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 15px;
+    border-radius: 10px;
+  }
 
+  .yt-video-box {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
