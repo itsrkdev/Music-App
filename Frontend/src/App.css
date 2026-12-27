@@ -58,7 +58,7 @@ body {
 .app-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 20px 24px 120px 24px; /* Bottom padding for mini-player space */
+  padding: 20px 24px 120px 24px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -80,39 +80,29 @@ body {
    STICKY TOP VIDEO PLAYER (AUDIO / VIDEO MODE)
    ========================================================================== */
 .inline-video-card {
-  /* YouTube API ko hidden state mein bhi real dimensions chahiye.
-     display:none use karne se player 270x153 default size par reh sakta hai. */
+  /* Keep YT player mounted with real dimensions off-screen so it doesn't shrink to 270x153 */
   display: block;
-  position: absolute;
+  position: fixed;
   top: 0;
   left: -10000px;
   visibility: hidden;
   pointer-events: none;
-  width: min(720px, calc(100vw - 28px));
+  width: 100%;
   max-width: 720px;
-  margin: 0 auto;
-  background: var(--bg-card);
-  border-radius: var(--radius-md);
+  height: auto;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border-color);
-  transition: var(--transition);
 }
 
-/* .inline-video-card.visible {
-  display: block;
-} */
-/* STICKY TOP VIDEO PLAYER */
 .inline-video-card.visible {
-  display: block;
   position: sticky;
   top: 0;
   left: auto;
   visibility: visible;
   pointer-events: auto;
-  z-index: 90; /* Header aur content ke upar rehne ke liye */
+  z-index: 90;
   width: 100%;
   max-width: 720px;
+  flex-shrink: 0;
   margin: 0 auto 15px auto;
   background: var(--bg-card);
   border-radius: var(--radius-md);
@@ -126,18 +116,28 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  height: auto;
+  padding-top: 56.25%; /* Fallback 16:9 ratio for older mobile browsers */
+  height: 0;
+  min-height: 0;
+  overflow: hidden;
   background: #000;
 }
 
+.yt-video-box > iframe,
 .yt-video-box iframe,
 .yt-video-box #yt-player {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  border: 0 !important;
 }
 
 .inline-video-meta {
@@ -168,11 +168,11 @@ body {
   gap: 10px;
   overflow-x: auto;
   padding-bottom: 6px;
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: none;
 }
 
 .filter-container::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
+  display: none;
 }
 
 .filter-btn {
@@ -301,7 +301,7 @@ body {
 
 .song-img {
   width: 100%;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: var(--radius-sm);
   margin-bottom: 12px;
@@ -349,7 +349,6 @@ body {
   cursor: pointer;
 }
 
-/* PLAYER LEFT - SONG INFO */
 .player-info {
   display: flex;
   align-items: center;
@@ -372,7 +371,6 @@ body {
   overflow: hidden;
 }
 
-/* PLAYER CENTER - DESKTOP CONTROLS & SEEKBAR */
 .player-controls-desktop {
   display: flex;
   flex-direction: column;
@@ -427,7 +425,6 @@ body {
   color: var(--text-sub);
 }
 
-/* CUSTOM RANGE INPUT (SEEKBAR & VOLUME) */
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
@@ -463,7 +460,6 @@ input[type='range']::-webkit-slider-thumb {
   opacity: 1;
 }
 
-/* TOGGLE AUDIO/VIDEO BUTTON */
 .video-toggle-btn {
   display: flex;
   align-items: center;
@@ -489,7 +485,6 @@ input[type='range']::-webkit-slider-thumb {
   color: var(--primary);
 }
 
-/* PLAYER RIGHT - VOLUME */
 .player-volume-desktop {
   display: flex;
   align-items: center;
@@ -576,7 +571,7 @@ input[type='range']::-webkit-slider-thumb {
 .fullscreen-img {
   width: 100%;
   max-width: 320px;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: var(--radius-md);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
@@ -675,7 +670,6 @@ input[type='range']::-webkit-slider-thumb {
    RESPONSIVE DESIGN (TABLETS & MOBILE PHONES)
    ========================================================================== */
 
-/* Tablets (Max Width: 900px) */
 @media (max-width: 900px) {
   .songs-grid {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -691,11 +685,10 @@ input[type='range']::-webkit-slider-thumb {
   }
 
   .player-volume-desktop {
-    display: none; /* Hide volume on tablets for cleaner UI */
+    display: none;
   }
 }
 
-/* Mobile Phones (Max Width: 600px) */
 @media (max-width: 600px) {
   .app-container {
     padding: 12px 14px 100px 14px;
@@ -706,12 +699,21 @@ input[type='range']::-webkit-slider-thumb {
     font-size: 1.25rem;
   }
 
+  .inline-video-card.visible {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 15px;
+    border-radius: 10px;
+  }
+
   .songs-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 Columns on Mobile */
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
   }
 
   .song-card {
+    width: 100%;
     padding: 10px;
   }
 
@@ -719,7 +721,6 @@ input[type='range']::-webkit-slider-thumb {
     font-size: 0.88rem;
   }
 
-  /* Bottom Player Mobile Adjustments */
   .player-bar {
     height: 68px;
     padding: 0 14px;
@@ -729,6 +730,7 @@ input[type='range']::-webkit-slider-thumb {
     width: auto;
     flex: 1;
     min-width: 0;
+    max-width: 45% !important;
   }
 
   .player-img {
@@ -738,7 +740,7 @@ input[type='range']::-webkit-slider-thumb {
 
   .player-controls-desktop,
   .player-volume-desktop {
-    display: none; /* Hide complex desktop controls on mobile mini-player */
+    display: none;
   }
 
   .mobile-only-play {
@@ -747,46 +749,6 @@ input[type='range']::-webkit-slider-thumb {
     height: 36px;
   }
 
-  .video-toggle-label {
-    display: none; /* Hide button text on small mobile screens */
-  }
-
-  .video-toggle-btn {
-    padding: 8px;
-    border-radius: 50%;
-  }
-
-  /* Fullscreen adjustments for small screens */
-  .fullscreen-player {
-    padding: 20px 20px 32px 20px;
-  }
-
-  .fullscreen-img {
-    max-width: 260px;
-  }
-
-  .fullscreen-play-btn {
-    width: 56px;
-    height: 56px;
-  }
-}
-
-
-@media (max-width: 600px) {
-  .songs-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Force exactly 2 equal columns */
-    gap: 10px;
-    width: 100%;
-  }
-
-  .song-card {
-    width: 100%;
-    box-sizing: border-box;
-  }
-}
-
-@media (max-width: 600px) {
-  /* Toggle button container adjustment */
   .video-toggle-btn {
     display: flex !important;
     align-items: center !important;
@@ -798,7 +760,6 @@ input[type='range']::-webkit-slider-thumb {
     flex-shrink: 0 !important;
   }
 
-  /* Label text ko show karein aur chhota font dein */
   .video-toggle-label {
     display: inline-block !important;
     font-size: 0.7rem !important;
@@ -806,7 +767,6 @@ input[type='range']::-webkit-slider-thumb {
     color: #fff !important;
   }
 
-  /* Active Video Mode Styling */
   .video-toggle-btn.active-video {
     background: rgba(29, 185, 84, 0.25) !important;
     border-color: #1db954 !important;
@@ -817,71 +777,16 @@ input[type='range']::-webkit-slider-thumb {
     color: #1db954 !important;
   }
 
-  /* Song Title space fix taaki button push na ho */
-  .player-info {
-    max-width: 45% !important; /* Title space balance karne ke liye */
-  }
-}
-
-/* Responsive YouTube video sizing fix */
-@media (max-width: 600px) {
-  .inline-video-card.visible {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    margin: 0 auto 15px;
-    border-radius: 10px;
+  .fullscreen-player {
+    padding: 20px 20px 32px 20px;
   }
 
-  .yt-video-box {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    height: auto;
+  .fullscreen-img {
+    max-width: 260px;
   }
 
-  .yt-video-box iframe,
-  .yt-video-box #yt-player {
-    width: 100% !important;
-    height: 100% !important;
-  }
-}
-
-
-/* FINAL FIX: force YouTube iframe to fill the complete responsive video frame */
-.yt-video-box {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  min-height: 0;
-  overflow: hidden;
-  background: #000;
-}
-
-.yt-video-box > iframe,
-.yt-video-box iframe#yt-player {
-  position: absolute !important;
-  inset: 0 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 100% !important;
-  min-height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  border: 0 !important;
-}
-
-
-/* Keep hidden player at the exact mobile layout width before it is shown */
-@media (max-width: 600px) {
-  .inline-video-card {
-    width: calc(100vw - 28px);
-    max-width: calc(100vw - 28px);
-  }
-
-  .inline-video-card.visible {
-    width: 100%;
-    max-width: 100%;
+  .fullscreen-play-btn {
+    width: 56px;
+    height: 56px;
   }
 }
